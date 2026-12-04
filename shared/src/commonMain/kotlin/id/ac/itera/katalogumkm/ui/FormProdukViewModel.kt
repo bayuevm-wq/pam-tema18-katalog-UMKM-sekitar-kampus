@@ -2,7 +2,7 @@ package id.ac.itera.katalogumkm.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import id.ac.itera.katalogumkm.data.PenyimpananDraf
+import id.ac.itera.katalogumkm.data.PenyimpanDraf
 import id.ac.itera.katalogumkm.data.Sumber
 import id.ac.itera.katalogumkm.data.pesanUntuk
 import id.ac.itera.katalogumkm.model.Produk
@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 @OptIn(FlowPreview::class)                 // debounce masih berlabel pratinjau[cite: 1]
 class FormProdukViewModel(
     private val sumber: Sumber<Produk>,
-    private val draf: PenyimpananDraf      // BARU (Checkpoint 7): draf form di database[cite: 1]
+    private val draf: PenyimpanDraf        // BARU (Checkpoint 7): draf form di database[cite: 1]
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(FormProdukUiState())

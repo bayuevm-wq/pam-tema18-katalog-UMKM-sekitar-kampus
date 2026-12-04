@@ -67,6 +67,9 @@ kotlin {
             implementation(libs.ktor.client.content.negotiation)
             implementation(libs.ktor.serialization.kotlinx.json)
             implementation(libs.sqldelight.coroutines)
+            implementation(libs.koin.core)                // CP10: module, single, get
+            implementation(libs.koin.compose)             // CP10: KoinApplication
+            implementation(libs.koin.compose.viewmodel)   // CP10: viewModel, koinViewModel
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
@@ -78,6 +81,12 @@ kotlin {
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)  // CP10: runTest, setMain
+            implementation(libs.koin.test)                // CP10: KoinTest
+        }
+        jvmTest.dependencies {                            // CP10: UI test di desktop
+            implementation(libs.compose.ui.test)
+            implementation(compose.desktop.currentOs)
         }
     }
 }
