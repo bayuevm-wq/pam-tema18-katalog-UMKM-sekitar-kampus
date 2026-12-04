@@ -4,5 +4,7 @@
 <dict>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+    <string>Lokasi dipakai untuk mencari UMKM terdekat dari posisimu.</string>
 </dict>
 </plist>

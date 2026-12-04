@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import id.ac.itera.katalogumkm.data.DriverFactory
 import id.ac.itera.katalogumkm.platform.LokasiPalsu
+import id.ac.itera.katalogumkm.platform.LokasiAndroid
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -16,7 +17,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            App(DriverFactory(applicationContext), LokasiPalsu())   // Android butuh Context untuk membuka database
+            App(DriverFactory(applicationContext), LokasiAndroid(applicationContext))
         }
     }
 }
