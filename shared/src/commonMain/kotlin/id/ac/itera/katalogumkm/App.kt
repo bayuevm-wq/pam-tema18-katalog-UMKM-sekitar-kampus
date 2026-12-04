@@ -43,18 +43,25 @@ import id.ac.itera.katalogumkm.ui.LayarAsisten
 import id.ac.itera.katalogumkm.ui.LayarDetail
 import id.ac.itera.katalogumkm.ui.LayarProfil
 import id.ac.itera.katalogumkm.ui.TerdekatViewModel
-
+import id.ac.itera.katalogumkm.ai.AsistenGemini
+import id.ac.itera.katalogumkm.ai.AsistenPalsu
+import id.ac.itera.katalogumkm.ai.AsistenProduk
 // Checkpoint 7: App menerima DriverFactory dari tiap platform (MainActivity, main.kt desktop, iOS)
 // Checkpoint 8: App juga menerima PenyediaLokasi dari tiap platform
 @Composable
-fun App(driverFactory: DriverFactory, lokasi: PenyediaLokasi) {
+fun App(driverFactory: DriverFactory, lokasi: PenyediaLokasi, kunciGemini: String) {
     MaterialTheme {
-        // Database dibuat SATU kali untuk seluruh aplikasi, sama seperti HttpClient
         val db = remember { KatalogDb(driverFactory.createDriver()) }
 
-        // Sumber offline-first: layar membaca database, jaringan hanya menyegarkan
-        val sumber = remember { SumberProdukOffline(db, ProdukApi(buatClient())) }
+        // HttpClient dibuat SATU kali, dipakai ProdukApi dan AsistenGemini
+        val client = remember { buatClient() }
+        val sumber = remember { SumberProdukOffline(db, ProdukApi(client)) }
         val draf = remember { PenyimpananDraf(db) }
+
+        // Jika kunci kosong, otomatis pakai AsistenPalsu
+        val asisten: AsistenProduk = remember {
+            if (kunciGemini.isBlank()) AsistenPalsu() else AsistenGemini(client, kunciGemini)
+        }
 
         val katalogVm = viewModel { KatalogViewModel(sumber) }
         val terdekatVm = viewModel { TerdekatViewModel(lokasi) }

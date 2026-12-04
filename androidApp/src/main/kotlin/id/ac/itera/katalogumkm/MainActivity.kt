@@ -17,7 +17,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            App(DriverFactory(applicationContext), LokasiAndroid(applicationContext))
+            App(
+                DriverFactory(applicationContext),
+                LokasiAndroid(applicationContext),
+                BuildConfig.GEMINI_API_KEY
+            )
         }
     }
 }
@@ -25,5 +29,5 @@ class MainActivity : ComponentActivity() {
 @Preview
 @Composable
 fun AppAndroidPreview() {
-    App(DriverFactory(LocalContext.current), LokasiPalsu())
+    App(DriverFactory(LocalContext.current), LokasiPalsu(), "")
 }

@@ -10,6 +10,6 @@ fun main() = application {
         onCloseRequest = ::exitApplication,
         title = "katalog UMKM",
     ) {
-        App(DriverFactory(), LokasiDesktop())
+        App(DriverFactory(), LokasiDesktop(), System.getenv("GEMINI_API_KEY") ?: "")
     }
 }
