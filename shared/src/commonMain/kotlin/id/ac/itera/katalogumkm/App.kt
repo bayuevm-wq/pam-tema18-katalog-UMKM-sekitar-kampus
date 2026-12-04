@@ -83,6 +83,7 @@ fun App(driverFactory: DriverFactory, lokasi: PenyediaLokasi) {
                 // Rute 1: Katalog Screen (Tugas Natan)
                 composable<RuteKatalog> {
                     KatalogScreen(
+                        terdekatVm = terdekatVm,
                         vm = katalogVm,
                         umkm = contohUmkm,
                         onTambah = { nav.navigate(RuteForm) },

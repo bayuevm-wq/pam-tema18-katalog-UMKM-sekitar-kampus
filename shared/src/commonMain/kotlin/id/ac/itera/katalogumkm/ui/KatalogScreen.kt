@@ -26,6 +26,7 @@ import id.ac.itera.katalogumkm.model.Umkm
 @Composable
 fun KatalogScreen(
     vm: KatalogViewModel,
+    terdekatVm: TerdekatViewModel,
     umkm: List<Umkm>,
     onTambah: () -> Unit,
     onPilih: (Int) -> Unit
@@ -44,6 +45,7 @@ fun KatalogScreen(
                     onCobaLagi = vm::segarkan
                 )
             }
+            KartuUmkmTerdekat(terdekatVm, umkm)
         }
 
         Box(
