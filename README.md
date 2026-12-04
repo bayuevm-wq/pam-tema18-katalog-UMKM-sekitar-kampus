@@ -313,6 +313,68 @@ kategori dengan `enum`.
 | ![Saran](docs/cp9-saran.png) | ![Dikoreksi](docs/cp9-dikoreksi.png) | ![Gagal](docs/cp9-gagal.png) |
 
 
+## Checkpoint Minggu 10
+
+### Menjalankan test
+
+```bash
+./gradlew :shared:jvmTest          # macOS / Linux / Git Bash
+.\gradlew.bat :shared:jvmTest      # Windows
+```
+
+Laporan: `shared/build/reports/tests/jvmTest/index.html`. Semua test berjalan di target desktop (JVM),
+tanpa emulator, tanpa jaringan, dan tanpa kunci API.
+
+### Dependency injection dengan Koin
+
+| Modul | Isinya |
+|---|---|
+| `modulPlatform` | `DriverFactory`, `PenyediaLokasi`, `KunciGemini` dari titik masuk tiap platform |
+| `dataModule` | `KatalogDb`, `HttpClient`, `ProdukApi`, `SumberProdukOffline` (`single`), `Sumber<Produk>`, `PenyimpanDraf`, `AsistenProduk` |
+| `uiModule` | `KatalogViewModel`, `FormProdukViewModel`, `DetailViewModel(id)`, `AsistenViewModel`, `TerdekatViewModel` |
+| `modulUji` (test) | `SumberUji`, `DrafUji`, `AsistenGagal`, `LokasiPalsu` menggantikan modul data |
+
+Layar mengambil ViewModel dengan `koinViewModel()`. `App.kt` hanya memasang `KoinApplication`.
+
+### Fake
+
+| Fake | Menggantikan | Gunanya di test |
+|---|---|---|
+| `SumberUji` | `SumberProdukOffline` | `gagal = true` untuk menguji simpan gagal, `terkirim` untuk diperiksa |
+| `DrafUji` | `PenyimpananDraf` (SQLDelight) | Memeriksa draf dihapus setelah berhasil dan tetap ada saat gagal |
+| `AsistenPalsu` / `AsistenGagal` | `AsistenGemini` | Saran berhasil dan gagal tanpa kunci dan kuota |
+| `LokasiPalsu` | `LokasiAndroid` | Koordinat tetap atau `null`, tanpa GPS |
+
+### Daftar test
+
+| Berkas | Jumlah | Yang dijaga |
+|---|---|---|
+| `FormProdukUiStateTest` | 4 | Form kosong, nama hanya spasi, terisi lengkap, sedang menyimpan |
+| `FormProdukViewModelTest` | 2 | Simpan berhasil mengosongkan form dan menghapus draf; gagal tidak menghapus isian dan draf |
+| `AsistenViewModelTest` | 4 | Awal kosong, saran berhasil, saran gagal, Pakai menyalin ke filter yang bisa diubah |
+| `TerdekatViewModelTest` | 3 | Izin diberikan, izin ditolak, lokasi tidak didapat |
+| `UmkmTerdekatTest` | 2 | UMKM dengan jarak terkecil, tanpa koordinat |
+| `ModulAplikasiTest` | 2 | `uiModule` bisa dirakit Koin dengan modul uji |
+| **UI test** `FormProdukUiTest` | 1 | Tombol Simpan aktif setelah form diisi |
+| **UI test** `LayarKatalogUiTest` | 1 | Daftar menampilkan produk |
+| **UI test** `LayarAsistenUiTest` | 1 | AI gagal menampilkan pesan, filter tetap ada |
+
+**Total: 17 unit test dan 3 UI test, semuanya lulus.** Laporan menampilkan 22 test karena 2 test bawaan
+template (`SharedCommonTest`, `SharedLogicDesktopTest`) masih ada.
+
+| No | Yang diselesaikan | Dikerjakan oleh | Status |
+|----|-------------------|-----------------|--------|
+| 1 | PenyimpanDraf, SumberUji, DrafUji, AsistenGagal, 15 unit test UiState dan ViewModel | Bayu | Selesai |
+| 2 | dataModule, uiModule, modulPlatform, KoinApplication, koinViewModel di layar, ModulAplikasiTest | Bayu | Selesai |
+| 3 | Tiga UI test (form, katalog, asisten), README dan tangkapan layar | Bayu | Selesai |
+
+### Tangkapan layar
+
+| Terminal | Laporan test |
+|---|---|
+| ![Terminal](docs/cp10-test-terminal.png) | ![Laporan](docs/cp10-laporan-test.png) |
+
+
 ##  Mata Kuliah
 
 **Pengembangan Aplikasi Mobile**
