@@ -176,6 +176,44 @@ Aplikasi memakai **SQLDelight** sebagai penyimpanan lokal. Database SQLite di HP
 | ![Offline](docs/cp7-offline.png) | ![Draf](docs/cp7-draf.png) |
 
 
+## Checkpoint Minggu 8
+
+### Fitur platform: lokasi, "UMKM terdekat"
+
+Pembeli menekan **Cari UMKM terdekat** di layar Katalog. Aplikasi meminta izin lokasi saat itu juga,
+lalu menampilkan UMKM yang paling dekat beserta jaraknya.
+
+| | Lokasi di Katalog UMKM |
+|---|---|
+| Diminta saat | Ketuk **Cari UMKM terdekat**, bukan saat aplikasi dibuka |
+| Kalau ditolak | Katalog tetap berjalan, muncul daftar UMKM beserta alamatnya dan tombol **Buka Pengaturan** |
+| Di desktop | Tidak ada GPS, `LokasiDesktop` mengembalikan `null`, pembeli memilih dari daftar |
+| Versi palsu untuk pengujian | `LokasiPalsu` dengan koordinat tetap |
+
+### Pemisahan kode platform
+
+| Bagian | Pola | Berkas |
+|---|---|---|
+| Kebutuhan lokasi | Interface `PenyediaLokasi` | `commonMain/platform/PenyediaLokasi.kt` |
+| Implementasi Android | `LokasiAndroid(context)` dengan `LocationManager` | `androidMain/platform/LokasiAndroid.kt` |
+| Implementasi desktop | `LokasiDesktop`, selalu `null` | `jvmMain/platform/LokasiDesktop.kt` |
+| Meminta izin | `expect fun rememberMintaIzinLokasi` + `actual` per platform | `platform/IzinLokasi*.kt` |
+| Mencari yang terdekat | `umkmTerdekat()` dengan rumus haversine, kode biasa | `commonMain/domain/UmkmTerdekat.kt` |
+| Izin | `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION` / `NSLocationWhenInUseUsageDescription` | `AndroidManifest.xml`, `Info.plist` |
+
+| No | Yang diselesaikan | Dikerjakan oleh | Status |
+|----|-------------------|-----------------|--------|
+| 1 | PenyediaLokasi, LokasiPalsu, KOORDINAT_UMKM, umkmTerdekat, TerdekatViewModel, App(driverFactory, lokasi) | Bayu | Selesai |
+| 2 | Izin di manifest dan Info.plist, rememberMintaIzinLokasi (expect + actual), LokasiAndroid | Arbani | Selesai |
+| 3 | LokasiDesktop, KartuUmkmTerdekat (jalur saat ditolak), KatalogScreen, klip dan README | Natan | Selesai |
+
+### Klip
+
+| Izin diberikan | Izin ditolak | Desktop |
+|---|---|---|
+| ![Diberikan](docs/cp8-izin-diberikan.gif) | ![Ditolak](docs/cp8-izin-ditolak.gif) | ![Desktop](docs/cp8-desktop.png) |
+
+
 
 
 ##  Mata Kuliah
