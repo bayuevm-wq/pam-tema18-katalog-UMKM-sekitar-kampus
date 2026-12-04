@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import id.ac.itera.katalogumkm.data.DriverFactory
+import id.ac.itera.katalogumkm.platform.LokasiPalsu
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -15,7 +16,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            App(DriverFactory(applicationContext))   // Android butuh Context untuk membuka database
+            App(DriverFactory(applicationContext), LokasiPalsu())   // Android butuh Context untuk membuka database
         }
     }
 }
@@ -23,5 +24,5 @@ class MainActivity : ComponentActivity() {
 @Preview
 @Composable
 fun AppAndroidPreview() {
-    App(DriverFactory(LocalContext.current))
+    App(DriverFactory(LocalContext.current), LokasiPalsu())
 }

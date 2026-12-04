@@ -33,6 +33,7 @@ import id.ac.itera.katalogumkm.nav.RuteKatalog
 import id.ac.itera.katalogumkm.nav.RuteProfil
 import id.ac.itera.katalogumkm.nav.TAB
 import id.ac.itera.katalogumkm.nav.pindahTab
+import id.ac.itera.katalogumkm.platform.PenyediaLokasi
 import id.ac.itera.katalogumkm.ui.DetailViewModel
 import id.ac.itera.katalogumkm.ui.FormProdukScreen
 import id.ac.itera.katalogumkm.ui.FormProdukViewModel
@@ -41,10 +42,12 @@ import id.ac.itera.katalogumkm.ui.KatalogViewModel
 import id.ac.itera.katalogumkm.ui.LayarAsisten
 import id.ac.itera.katalogumkm.ui.LayarDetail
 import id.ac.itera.katalogumkm.ui.LayarProfil
+import id.ac.itera.katalogumkm.ui.TerdekatViewModel
 
 // Checkpoint 7: App menerima DriverFactory dari tiap platform (MainActivity, main.kt desktop, iOS)
+// Checkpoint 8: App juga menerima PenyediaLokasi dari tiap platform
 @Composable
-fun App(driverFactory: DriverFactory) {
+fun App(driverFactory: DriverFactory, lokasi: PenyediaLokasi) {
     MaterialTheme {
         // Database dibuat SATU kali untuk seluruh aplikasi, sama seperti HttpClient
         val db = remember { KatalogDb(driverFactory.createDriver()) }
@@ -54,6 +57,7 @@ fun App(driverFactory: DriverFactory) {
         val draf = remember { PenyimpananDraf(db) }
 
         val katalogVm = viewModel { KatalogViewModel(sumber) }
+        val terdekatVm = viewModel { TerdekatViewModel(lokasi) }
 
         val nav = rememberNavController()
 
