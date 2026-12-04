@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.ac.itera.katalogumkm.ai.KATEGORI_PRODUK
 import id.ac.itera.katalogumkm.model.Umkm
+import org.koin.compose.viewmodel.koinViewModel
 
 private val pilihanKategori = KATEGORI_PRODUK     // dulu: listOf("Makanan", "Minuman", "Jasa")
 
@@ -33,7 +34,7 @@ fun FormProdukScreen(
     umkm: List<Umkm>,
     onKembali: () -> Unit,
     onTersimpan: () -> Unit,
-    vm: FormProdukViewModel // PERUBAHAN 1: Menghapus nilai default "= viewModel { ... }" karena vm di-inject dari App.kt membawa Sumber jaringan
+    vm: FormProdukViewModel = koinViewModel()
 ) {
     val state by vm.uiState.collectAsState()
 

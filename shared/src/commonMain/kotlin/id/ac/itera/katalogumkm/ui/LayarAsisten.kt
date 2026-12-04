@@ -33,13 +33,14 @@ import id.ac.itera.katalogumkm.ai.KATEGORI_PRODUK
 import id.ac.itera.katalogumkm.ai.KISARAN_HARGA
 import id.ac.itera.katalogumkm.model.Produk
 import id.ac.itera.katalogumkm.model.Umkm
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun LayarAsisten(
-    vm: AsistenViewModel,
     produk: List<Produk>,              // dari database, jadi tetap ada saat offline
     umkm: List<Umkm>,
-    onPilih: (Int) -> Unit
+    onPilih: (Int) -> Unit,
+    vm: AsistenViewModel = koinViewModel()
 ) {
     val ui by vm.ui.collectAsState()
     val filter by vm.filter.collectAsState()

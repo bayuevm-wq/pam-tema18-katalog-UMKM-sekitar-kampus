@@ -22,14 +22,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import id.ac.itera.katalogumkm.model.Umkm
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun KatalogScreen(
-    vm: KatalogViewModel,
-    terdekatVm: TerdekatViewModel,
     umkm: List<Umkm>,
     onTambah: () -> Unit,
-    onPilih: (Int) -> Unit
+    onPilih: (Int) -> Unit,
+    vm: KatalogViewModel = koinViewModel(),
+    terdekatVm: TerdekatViewModel = koinViewModel()
 ) {
     val produk by vm.produk.collectAsState()
     val pesan by vm.pesan.collectAsState()
