@@ -23,9 +23,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import id.ac.itera.katalogumkm.ai.KATEGORI_PRODUK
 import id.ac.itera.katalogumkm.model.Umkm
 
-private val pilihanKategori = listOf("Makanan", "Minuman", "Jasa")
+private val pilihanKategori = KATEGORI_PRODUK     // dulu: listOf("Makanan", "Minuman", "Jasa")
 
 @Composable
 fun FormProdukScreen(
