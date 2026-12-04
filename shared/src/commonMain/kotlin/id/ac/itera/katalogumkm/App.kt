@@ -46,6 +46,8 @@ import id.ac.itera.katalogumkm.ui.TerdekatViewModel
 import id.ac.itera.katalogumkm.ai.AsistenGemini
 import id.ac.itera.katalogumkm.ai.AsistenPalsu
 import id.ac.itera.katalogumkm.ai.AsistenProduk
+import id.ac.itera.katalogumkm.ui.AsistenViewModel
+
 // Checkpoint 7: App menerima DriverFactory dari tiap platform (MainActivity, main.kt desktop, iOS)
 // Checkpoint 8: App juga menerima PenyediaLokasi dari tiap platform
 @Composable
@@ -122,7 +124,15 @@ fun App(driverFactory: DriverFactory, lokasi: PenyediaLokasi, kunciGemini: Strin
                     )
                 }
 
-                composable<RuteAsisten> { LayarAsisten() }
+                composable<RuteAsisten> {
+                    val produk by katalogVm.produk.collectAsState()
+                    LayarAsisten(
+                        vm = viewModel { AsistenViewModel(asisten) },
+                        produk = produk,
+                        umkm = contohUmkm,
+                        onPilih = { id -> nav.navigate(RuteDetail(id)) }
+                    )
+                }
                 composable<RuteProfil> { LayarProfil() }
             }
         }
